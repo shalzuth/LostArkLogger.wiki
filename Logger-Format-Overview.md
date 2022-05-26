@@ -19,6 +19,10 @@ It is a work in progress.
   - [Line 09 Heal](#line-09-heal)
   - [Line 10 Buff](#line-10-buff)
   - [Line 11 Counterattack](#line-11-counterattack)
+  - [Line 251 Debug](#line-251-debug)
+  - [Line 252 Packet Dump](#line-252-packet-dump)
+  - [Line 253 Version](#line-253-version)
+  - [Line 254 Error](#line-254-error)
 
 <a name="log-line-overview"></a>
 ### Log Line Overview
@@ -187,4 +191,49 @@ This message is sent when a player counterattacks a boss.
 #### Examples
 ```log
 11|2022-05-26T01:28:41.862Z|2B31D0089|Braeshalza|2B3278B89|Ur'nil's Phantom|181c5239989235a7d47411be74e852b7
+```
+<a name="line251"></a>
+### Line 251: Debug
+This message is sent when logger sends a debug message and debugging is enabled.
+#### Structure
+```log
+251|[timestamp]|message
+```
+#### Examples
+```log
+251|2022-05-26T01:28:41.862Z|New connection
+```
+<a name="line252"></a>
+### Line 252: Packet Dump
+This message is sent whenever a packet is received and debugging is enabled.
+#### Structure
+```log
+252|[timestamp]|packetbytes
+```
+#### Examples
+```log
+252|2022-05-26T01:28:41.862Z|123412341234123412341234
+```
+<a name="line253"></a>
+### Line 253: Version
+This message is sent when logger opens and sends the logger version
+#### Structure
+```log
+253|[timestamp]|message
+```
+#### Examples
+```log
+253|2022-05-26T01:28:41.862Z|v0.0.6.1
+```
+```
+<a name="line254"></a>
+### Line 254: Error
+This message is sent when logger has an error
+#### Structure
+```log
+254|[timestamp]|message
+```
+#### Examples
+```log
+254|2022-05-26T01:28:41.862Z|Application Crash
 ```
