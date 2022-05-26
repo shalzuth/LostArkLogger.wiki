@@ -225,7 +225,6 @@ This message is sent when logger opens and sends the logger version
 ```log
 253|2022-05-26T01:28:41.862Z|v0.0.6.1
 ```
-```
 <a name="line254"></a>
 ### Line 254: Error
 This message is sent when logger has an error
