@@ -18,7 +18,8 @@ It is a work in progress.
   - [Line 08 Damage](#line-08-damage)
   - [Line 09 Heal](#line-09-heal)
   - [Line 10 Buff](#line-10-buff)
-  - [Line 11 Counterattack](#line-11-counterattack)
+  - [Line 11 Buff Remove](#line-11-buff-remove)
+  - [Line 12 Counterattack](#line-12-counterattack)
   - [Line 251 Debug](#line-251-debug)
   - [Line 252 Packet Dump](#line-252-packet-dump)
   - [Line 253 Version](#line-253-version)
@@ -172,25 +173,36 @@ This message is sent when someone is healed, either from a potion or from a skil
 ```
 <a name="line10"></a>
 ### Line 10: Buff
-This message is sent whenever a buff or debuff occurs on the player. This needs more work.
+This message is sent whenever a buff or debuff occurs on the player.
 #### Structure
 ```log
-10|[timestamp]|id|name|buffid|buffname|new|sourceid|sourcename|shieldamount
+10|[timestamp]|id|name|buffid|buffname|sourceid|sourcename|shieldamount
 ```
 #### Examples
 ```log
-10|2022-05-26T00:47:10.149Z|1D573960A|Braeshalza|210709|Wind of Protection|1|1D573960A|Braeshalza|1026|e7dfefe4692333e79a57a4cb52dd033d
+10|2022-05-26T00:47:10.149Z|1D573960A|Braeshalza|210709|Wind of Protection|1D573960A|Braeshalza|1026|e7dfefe4692333e79a57a4cb52dd033d
 ```
 <a name="line11"></a>
-### Line 11: Counterattack
+### Line 11: Buff Remove
+This message is sent whenever a buff or debuff is removed from a player.
+#### Structure
+```log
+11|[timestamp]|statusid|statusname|targetid|targetname
+```
+#### Examples
+```log
+11|2022-05-26T01:28:41.862Z|2B31D0089|Wind of Protection|2B3278B89|Ur'nil's Phantom
+```
+<a name="line12"></a>
+### Line 12: Counterattack
 This message is sent when a player counterattacks a boss.
 #### Structure
 ```log
-11|[timestamp]|id|name|targetid|targetname
+12|[timestamp]|id|name|targetid|targetname
 ```
 #### Examples
 ```log
-11|2022-05-26T01:28:41.862Z|2B31D0089|Braeshalza|2B3278B89|Ur'nil's Phantom|181c5239989235a7d47411be74e852b7
+12|2022-05-26T01:28:41.862Z|2B31D0089|Braeshalza|2B3278B89|Ur'nil's Phantom|181c5239989235a7d47411be74e852b7
 ```
 <a name="line251"></a>
 ### Line 251: Debug
